@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Week 14 - Resource competition | Introduction to Theoretical Ecology</title>
   <meta name="description" content="This is the course website for Introduction to Theoretical Ecology 2025 Fall at National Taiwan University." />
-  <meta name="generator" content="bookdown 0.44 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="Week 14 - Resource competition | Introduction to Theoretical Ecology" />
   <meta property="og:type" content="book" />
@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="This is the course website for Introduction to Theoretical Ecology 2025 Fall at National Taiwan University." />
   <meta name="twitter:image" content="https://pojuke.github.io/TheoreticalEcologyPJK/bifurcation.gif" />
 
-<meta name="author" content="Instructor: Po-Ju Ke ~~~~~ Teaching Assistant: Guan-Yu Chen" />
+<meta name="author" content="Instructor: Po-Ju Ke ~~~~~ Teaching Assistant: Jia-Zhen Liu" />
 
 
 
@@ -30,7 +30,7 @@
   
   
 <link rel="prev" href="week-13---parameter-space-for-apparent-competition-model.html"/>
-<link rel="next" href="week-15---research-applications-modern-coexistence-theory-and-plant-soil-feedback.html"/>
+
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -56,6 +56,7 @@
 
 
 <style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -156,8 +157,6 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="" data-path="week-12---rosenzweig-macarthur-predator-prey-model.html"><a href="week-12---rosenzweig-macarthur-predator-prey-model.html"><i class="fa fa-check"></i>Week 12 - Rosenzweig-MacArthur predator-prey model</a></li>
 <li class="chapter" data-level="" data-path="week-13---parameter-space-for-apparent-competition-model.html"><a href="week-13---parameter-space-for-apparent-competition-model.html"><i class="fa fa-check"></i>Week 13 - Parameter space for apparent competition model</a></li>
 <li class="chapter" data-level="" data-path="week-14---resource-competition.html"><a href="week-14---resource-competition.html"><i class="fa fa-check"></i>Week 14 - Resource competition</a></li>
-<li class="chapter" data-level="" data-path="week-15---research-applications-modern-coexistence-theory-and-plant-soil-feedback.html"><a href="week-15---research-applications-modern-coexistence-theory-and-plant-soil-feedback.html"><i class="fa fa-check"></i>Week 15 - Research applications: modern coexistence theory and plant-soil feedback</a></li>
-<li class="chapter" data-level="" data-path="week-16---final-exam.html"><a href="week-16---final-exam.html"><i class="fa fa-check"></i>Week 16 - Final exam</a></li>
 <li class="divider"></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
@@ -210,7 +209,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb110-19"><a href="week-14---resource-competition.html#cb110-19" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>) <span class="sc">+</span> </span>
 <span id="cb110-20"><a href="week-14---resource-competition.html#cb110-20" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Resource level&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Per capita growth rate&quot;</span>) <span class="sc">+</span></span>
 <span id="cb110-21"><a href="week-14---resource-competition.html#cb110-21" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div>
-<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-63-1.png" width="70%" style="display: block; margin: auto;" /></p>
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-63-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
 <div class="sourceCode" id="cb111"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb111-1"><a href="week-14---resource-competition.html#cb111-1" tabindex="-1"></a><span class="do">### Model specification</span></span>
 <span id="cb111-2"><a href="week-14---resource-competition.html#cb111-2" tabindex="-1"></a>CR_model_2C_1R <span class="ot">&lt;-</span> <span class="cf">function</span>(times, state, parms){</span>
 <span id="cb111-3"><a href="week-14---resource-competition.html#cb111-3" tabindex="-1"></a>  <span class="fu">with</span>(<span class="fu">as.list</span>(<span class="fu">c</span>(state, parms)), {</span>
@@ -249,7 +248,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb111-36"><a href="week-14---resource-competition.html#cb111-36" tabindex="-1"></a>        <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">r =</span> <span class="dv">5</span>)) <span class="sc">+</span> </span>
 <span id="cb111-37"><a href="week-14---resource-competition.html#cb111-37" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span> </span>
 <span id="cb111-38"><a href="week-14---resource-competition.html#cb111-38" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>))</span></code></pre></div>
-<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-64-1.png" width="90%" style="display: block; margin: auto;" /></p>
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-64-1.png" alt="" width="90%" style="display: block; margin: auto;" /></p>
 <p>We can see that <span class="math inline">\(N_1\)</span> goes extinct, as predicted by the R* rule; the remaining consumer <span class="math inline">\(N_2\)</span> and the resource <span class="math inline">\(R\)</span> exhibit stable coexistence.</p>
 <p><br></p>
 <p><strong>Part 2 - Tilman’s resource ratio hypothesis</strong></p>
@@ -303,7 +302,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb112-40"><a href="week-14---resource-competition.html#cb112-40" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2050</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
 <span id="cb112-41"><a href="week-14---resource-competition.html#cb112-41" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
 <span id="cb112-42"><a href="week-14---resource-competition.html#cb112-42" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>, <span class="st">&quot;purple&quot;</span>))</span></code></pre></div>
-<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-65-1.png" width="90%" style="display: block; margin: auto;" />
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-65-1.png" alt="" width="90%" style="display: block; margin: auto;" />
 <br></p>
 <p>The phase diagram also illustrates stable coexistence of the two consumers:</p>
 <div class="sourceCode" id="cb113"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb113-1"><a href="week-14---resource-competition.html#cb113-1" tabindex="-1"></a><span class="do">### Parameters</span></span>
@@ -351,7 +350,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb113-43"><a href="week-14---resource-competition.html#cb113-43" tabindex="-1"></a>                     <span class="at">guide =</span> <span class="fu">guide_legend</span>(<span class="at">override.aes =</span> <span class="fu">list</span>(</span>
 <span id="cb113-44"><a href="week-14---resource-competition.html#cb113-44" tabindex="-1"></a>                       <span class="at">linetype =</span> <span class="st">&quot;solid&quot;</span>, <span class="at">size =</span> <span class="fl">1.2</span>))) <span class="sc">+</span></span>
 <span id="cb113-45"><a href="week-14---resource-competition.html#cb113-45" tabindex="-1"></a>  <span class="fu">coord_fixed</span>(<span class="at">ratio =</span> <span class="dv">1</span>)</span></code></pre></div>
-<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-66-1.png" width="70%" style="display: block; margin: auto;" /></p>
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-66-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
 <p>In this particular case, if the initial resource levels <span class="math inline">\(R_{a(0)}\)</span> and <span class="math inline">\(R_{b(0)}\)</span> fall within the upper area bounded by the two consumption vectors, then the two species will coexist.</p>
 <p><br></p>
 <p><strong>Part 3 - Relative nonlinearity</strong></p>
@@ -400,7 +399,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb114-36"><a href="week-14---resource-competition.html#cb114-36" tabindex="-1"></a>        <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">r =</span> <span class="dv">5</span>)) <span class="sc">+</span> </span>
 <span id="cb114-37"><a href="week-14---resource-competition.html#cb114-37" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Time&quot;</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
 <span id="cb114-38"><a href="week-14---resource-competition.html#cb114-38" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">name =</span> <span class="cn">NULL</span>, <span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;blue&quot;</span>, <span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>))</span></code></pre></div>
-<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-67-1.png" width="90%" style="display: block; margin: auto;" /></p>
+<p><img src="bookdown-demo_files/figure-html/unnamed-chunk-67-1.png" alt="" width="90%" style="display: block; margin: auto;" /></p>
 <p>As shown in the figure, the two consumers coexist in a fluctuating manner. In fact, the fluctuating properties generated by the combination of logistically growing resources and different nonlinear functions are critical for the coexistence of <span class="math inline">\(n\)</span> species on <span class="math inline">\(k&lt;n\)</span> resources in certain parameter spaces.</p>
 
 </div>
@@ -409,8 +408,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
           </div>
         </div>
       </div>
-<a href="week-13---parameter-space-for-apparent-competition-model.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="week-15---research-applications-modern-coexistence-theory-and-plant-soil-feedback.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="week-13---parameter-space-for-apparent-competition-model.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
